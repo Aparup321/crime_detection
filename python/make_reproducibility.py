@@ -12,7 +12,7 @@ clean = json.loads((RES / "cleaning_report.json").read_text())
 hot = json.loads((RES / "hotspot_summary.json").read_text())
 ml = json.loads((RES / "ml_results.json").read_text())
 
-pkgs = ["pandas", "numpy", "scikit-learn", "hdbscan", "pyproj", "pyarrow", "matplotlib"]
+pkgs = ["pandas", "numpy", "scikit-learn", "hdbscan", "pyproj", "pyarrow", "matplotlib", "python-pptx", "markdown", "pdf2docx"]
 versions = {p: version(p) for p in pkgs}
 
 lines = [

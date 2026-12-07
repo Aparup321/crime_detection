@@ -56,6 +56,9 @@
 - pyproj: 3.8.0
 - pyarrow: 26.0.1
 - matplotlib: 3.11.2
+- python-pptx: 1.0.2
+- markdown: 3.11.4
+- pdf2docx: 0.5.13
 
 ## Commands
 
