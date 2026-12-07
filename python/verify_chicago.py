@@ -1,4 +1,3 @@
-
 import json
 import hashlib
 from pathlib import Path
@@ -19,6 +18,16 @@ SOURCE_URL = "https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Presen
 LICENCE = "SEE_TERMS_OF_USE (City of Chicago data portal)"
 CHUNKSIZE = 200_000
 USECOLS = ["id", "case_number", "date", "primary_type", "latitude", "longitude", "year"]
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+raw_hash = sha256(CSV)
+raw_mtime = pd.Timestamp(CSV.stat().st_mtime, unit="s").strftime("%Y-%m-%d")
 
 total = 0
 missing_rows_total = 0
@@ -95,6 +104,9 @@ meta = {
     "city_coverage": "Chicago, USA",
     "date_coverage_candidate": "2019-2024",
     "retrieval_note": "Local file data/Chicago_Crimes_2019_2024.csv (pre-downloaded)",
+    "raw_file_sha256": raw_hash,
+    "raw_file_mtime": raw_mtime,
+    "raw_file_size_bytes": CSV.stat().st_size,
     "row_count": total,
     "year_counts": dict(year_counts),
     "date_min": str(min_date),
@@ -121,6 +133,8 @@ report = ["# Verification Report — Chicago 2019-2024 candidate (Review 2)",
           f"Source: {SOURCE_URL}",
           f"Licence: {LICENCE}",
           f"File: data/Chicago_Crimes_2019_2024.csv",
+          f"SHA-256: {raw_hash}",
+          f"File timestamp: {raw_mtime}",
           "",
           "## Counts",
           f"- Total rows: {total}",

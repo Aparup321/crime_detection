@@ -3,6 +3,8 @@
 Source: https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2
 Licence: SEE_TERMS_OF_USE (City of Chicago data portal)
 File: data/Chicago_Crimes_2019_2024.csv
+SHA-256: 073425a49ddc356b0083e1a3625b02730330e0e77a83bc7d11419995dfe4c3cf
+File timestamp: 2026-09-11
 
 ## Counts
 - Total rows: 1448934
