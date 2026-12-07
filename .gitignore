@@ -1,5 +1,6 @@
 .agents/
 skill*
+.freebuff/
 /data/
 .venv/
 web/node_modules/
