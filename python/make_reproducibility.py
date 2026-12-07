@@ -86,7 +86,7 @@ lines += [
     "",
     "```bash",
     "python3 -m venv .venv",
-    ".venv/bin/pip install pandas matplotlib scikit-learn pyproj pyarrow python-pptx",
+    ".venv/bin/pip install -r requirements.txt",
     ".venv/bin/python python/run_all.py",
     ".venv/bin/python python/fill_docs.py",
     ".venv/bin/python python/export_dashboard.py",

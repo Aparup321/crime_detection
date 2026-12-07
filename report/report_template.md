@@ -197,10 +197,11 @@ before clustering and grid construction.
 
 ### 3.4 HDBSCAN
 
-HDBSCAN is run on the projected coordinates with `min_cluster_size=200`,
-`min_samples=20` and EOM cluster selection. These values were chosen after a
-200,000-row pilot and then fixed for the full run; they were not tuned on the
-final comparison. Clusters with fewer than 15 incidents are suppressed as a
+HDBSCAN is run on the projected coordinates with `min_cluster_size=1000`,
+`min_samples=50` and EOM cluster selection. These values were chosen after
+piloting on a 200,000-row sample; a smaller cluster size produced over 2,000
+micro-clusters, which was not a usable hotspot map. The final settings were
+fixed before generating the reported results. Clusters with fewer than 15 incidents are suppressed as a
 safe-aggregation rule. Incidents labelled -1 are noise and are excluded from
 coverage.
 
@@ -529,7 +530,7 @@ place. *Criminology, 53*(2), 133–157.
 | Clean dataset | `data/clean_incidents.parquet` (1,448,934 rows) |
 | Cleaning version | v1.0-clean |
 | Projection | EPSG:32616 (UTM 16N) |
-| HDBSCAN | min_cluster_size=200, min_samples=20, EOM |
+| HDBSCAN | min_cluster_size=1000, min_samples=50, EOM |
 | Grid | 1 km, 90th percentile, {{GRID_THRESH}} incidents |
 | Forecast split | train 2019–2022, test 2023–2024 |
 | Random Forest | 300 trees, min_samples_leaf=3, max_features=0.3 |

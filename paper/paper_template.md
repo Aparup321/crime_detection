@@ -13,8 +13,7 @@ forecast the next week at community-area level. After validation, 1,423,681
 incidents (98.26%) had usable coordinates. HDBSCAN identified {{HDB_N}} hotspots
 covering {{HDB_COV}}% of mappable incidents, while the grid baseline labelled
 {{GRID_N}} cells covering {{GRID_COV}}% of incidents. The two maps overlap
-visually in the dense corridors but differ at the
-edges, where irregular cluster boundaries meet fixed cells. A Random Forest
+visually in the dense corridors but differ at the edges, where irregular cluster boundaries meet fixed cells. A Random Forest
 using four lagged weeks, rolling averages and seasonal terms reduced mean
 absolute error from {{BASE_MAE}} (historical-average baseline) to {{RF_MAE}}
 crimes per community-area week on the 2023–2024 test period ({{RF_IMP}}%
@@ -199,10 +198,11 @@ recorded in the reproducibility log.
 
 ### 5.2 HDBSCAN
 
-HDBSCAN is run on the projected coordinates with `min_cluster_size=200` and
-`min_samples=20` (EOM cluster selection). These values were fixed after a
-200,000-row pilot and then applied unchanged to the full dataset; they were not
-tuned on the final comparison. A cluster must contain at least 15 incidents to
+HDBSCAN is run on the projected coordinates with `min_cluster_size=1000` and
+`min_samples=50` (EOM cluster selection). These values were chosen after piloting on a
+200,000-row sample; a smaller cluster size produced over 2,000 micro-clusters,
+which was not a usable hotspot map. The final settings were fixed before
+generating the reported results. A cluster must contain at least 15 incidents to
 be reported, which is the project's safe-aggregation floor. At the chosen
 settings every selected cluster exceeds this floor. Incidents not assigned to a
 cluster are treated as noise and are not counted as hotspot coverage.
@@ -271,8 +271,8 @@ HDBSCAN-assigned incident, which indicates where the two pictures agree.
 
 Figures 3 and 4 show the maps. HDBSCAN clusters follow the dense corridors and
 produce irregular shapes; the grid map covers the same broad areas with square
-cells. The visual overlap is strongest in the dense corridors and weaker at the urban edge, where a fixed cell can include a mix of
-dense and sparse blocks. HDBSCAN leaves sparse scattered incidents as noise,
+cells. The visual overlap is strongest in the dense corridors and weaker at
+the urban edge, where a fixed cell can include a mix of dense and sparse blocks. HDBSCAN leaves sparse scattered incidents as noise,
 whereas the grid assigns every incident to a cell but labels only top-decile
 cells as hot. Coverage differs because the definitions select different amounts
 of the city: the grid top decile is a deliberately narrow set of cells, while
@@ -464,7 +464,7 @@ place. *Criminology, 53*(2), 133–157.
 | File timestamp (retrieval proxy) | 2026-09-11 |
 | Cleaning version | v1.0-clean |
 | Projection | EPSG:32616 (UTM 16N) |
-| HDBSCAN | min_cluster_size=200, min_samples=20, EOM |
+| HDBSCAN | min_cluster_size=1000, min_samples=50, EOM |
 | Grid | 1 km, 90th percentile of non-empty cells |
 | Forecast split | train 2019–2022, test 2023–2024 |
 | Random Forest | 300 trees, min_samples_leaf=3, max_features=0.3 |

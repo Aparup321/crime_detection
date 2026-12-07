@@ -21,8 +21,7 @@
 
 - 1,448,934 reported incidents; 1,423,681 (98.26%) with usable coordinates.
 - 25,249 rows (1.74%) lack coordinates; 4 are out of bounds; 0 duplicates.
-- HDBSCAN and grid hotspot counts/coverage: see
-  `outputs/results/hotspot_summary.json`.
+- HDBSCAN: 327 hotspots, 63.2% coverage; grid: 68 cells, 33.1% coverage.
 - Forecast: Random Forest MAE 8.45 / RMSE 12.62 vs historical-average baseline
   MAE 12.06 / RMSE 18.22 (29.9% MAE improvement).
 - 2019→2024: 51 of 66/68 top-decile cells persist; Jaccard 61.4%.

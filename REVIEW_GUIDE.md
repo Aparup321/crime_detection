@@ -29,6 +29,8 @@
 | Date range | 2019-01-01 to 2024-12-31 |
 | Community areas | 77 |
 | Forecast split | train 2019–2022, test 2023–2024 |
+| HDBSCAN hotspots / coverage | 327 / 63.2% |
+| Grid hotspots / coverage | 68 / 33.1% |
 | Random Forest MAE / RMSE | 8.45 / 12.62 |
 | Baseline MAE / RMSE | 12.06 / 18.22 |
 | MAE improvement | 29.9% |
