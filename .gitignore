@@ -1,7 +1,8 @@
 .agents/
 skill*
-data/
+/data/
 .venv/
 web/node_modules/
 web/.next/
 web/out/
+outputs/*.log

@@ -1,0 +1,36 @@
+{
+  "dataset": {
+    "rows": 1448934,
+    "missing_rows": 25249,
+    "spatial_share_pct": 98.26,
+    "date_min": "2019-01-01",
+    "date_max": "2024-12-31"
+  },
+  "hotspots": {
+    "hdbscan": {
+      "n_hotspots": 327,
+      "min_cluster_size": 1000,
+      "incidents_in_hotspots": 899306,
+      "coverage_pct": 63.17
+    },
+    "grid": {
+      "n_hotspots": 68,
+      "incidents_in_hotspots": 470599,
+      "coverage_pct": 33.06
+    }
+  },
+  "forecast": {
+    "rf_mae": 8.4504,
+    "rf_rmse": 12.6206,
+    "baseline_mae": 12.062,
+    "baseline_rmse": 18.217,
+    "improvement_pct": 29.94
+  },
+  "shift": {
+    "cells_2019": 66,
+    "cells_2024": 68,
+    "shared": 51,
+    "only_2019": 15,
+    "only_2024": 17
+  }
+}
