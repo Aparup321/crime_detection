@@ -39,6 +39,10 @@ npm install
 npm run dev
 ```
 
+## Dashboard preview
+
+![Chicago crime hotspot dashboard](docs/dashboard.png)
+
 ## Results at a glance
 
 - 1,448,934 reported incidents; 1,423,681 (98.26%) with usable coordinates.
