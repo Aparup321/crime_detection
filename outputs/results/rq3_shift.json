@@ -1,0 +1,54 @@
+{
+  "grid_cell_size_m": 1000,
+  "percentile": 90,
+  "hotspot_cells_2019": 66,
+  "hotspot_cells_2024": 68,
+  "shared_cells": 51,
+  "only_2019": 15,
+  "only_2024": 17,
+  "jaccard_overlap_pct": 61.4,
+  "largest_share_increase_pp": [
+    {
+      "community_area": 28,
+      "change_pp": 0.65
+    },
+    {
+      "community_area": 3,
+      "change_pp": 0.46
+    },
+    {
+      "community_area": 77,
+      "change_pp": 0.42
+    },
+    {
+      "community_area": 6,
+      "change_pp": 0.36
+    },
+    {
+      "community_area": 33,
+      "change_pp": 0.35
+    }
+  ],
+  "largest_share_decrease_pp": [
+    {
+      "community_area": 26,
+      "change_pp": -0.94
+    },
+    {
+      "community_area": 29,
+      "change_pp": -0.91
+    },
+    {
+      "community_area": 67,
+      "change_pp": -0.76
+    },
+    {
+      "community_area": 25,
+      "change_pp": -0.67
+    },
+    {
+      "community_area": 32,
+      "change_pp": -0.41
+    }
+  ]
+}

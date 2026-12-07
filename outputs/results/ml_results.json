@@ -1,0 +1,93 @@
+{
+  "target": "weekly incident count per community area",
+  "train_period": [
+    "2019-02-25",
+    "2022-12-26"
+  ],
+  "test_period": [
+    "2023-01-02",
+    "2024-12-30"
+  ],
+  "n_train": 15477,
+  "n_test": 8085,
+  "n_areas": 77,
+  "features": [
+    "area",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_4",
+    "roll_4",
+    "roll_8",
+    "week_of_year",
+    "month",
+    "year_index",
+    "sin_woy",
+    "cos_woy"
+  ],
+  "model": "RandomForestRegressor(n_estimators=300, min_samples_leaf=3, max_features=0.3, random_state=42)",
+  "metrics": {
+    "random_forest": {
+      "mae": 8.4504,
+      "rmse": 12.6206
+    },
+    "historical_average_baseline": {
+      "mae": 12.062,
+      "rmse": 18.217
+    }
+  },
+  "mae_improvement_over_baseline_pct": 29.94,
+  "top_features": [
+    {
+      "feature": "roll_4",
+      "importance": 0.30085840584752527,
+      "importance_pct": 30.08584058475253
+    },
+    {
+      "feature": "roll_8",
+      "importance": 0.250345059141178,
+      "importance_pct": 25.0345059141178
+    },
+    {
+      "feature": "lag_1",
+      "importance": 0.13155969093019101,
+      "importance_pct": 13.1559690930191
+    },
+    {
+      "feature": "lag_2",
+      "importance": 0.11786983244202899,
+      "importance_pct": 11.786983244202899
+    },
+    {
+      "feature": "lag_4",
+      "importance": 0.08319566729105426,
+      "importance_pct": 8.319566729105427
+    },
+    {
+      "feature": "lag_3",
+      "importance": 0.08257821515046662,
+      "importance_pct": 8.257821515046663
+    },
+    {
+      "feature": "area identity",
+      "importance": 0.020211353015525218,
+      "importance_pct": 2.0211353015525217
+    },
+    {
+      "feature": "cos_woy",
+      "importance": 0.004004793550215484,
+      "importance_pct": 0.4004793550215484
+    },
+    {
+      "feature": "week_of_year",
+      "importance": 0.0029940307876563745,
+      "importance_pct": 0.29940307876563743
+    },
+    {
+      "feature": "sin_woy",
+      "importance": 0.002949861885304944,
+      "importance_pct": 0.2949861885304944
+    }
+  ],
+  "random_seed": 42
+}

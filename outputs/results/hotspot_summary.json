@@ -1,0 +1,31 @@
+{
+  "spatial_incidents": 1423681,
+  "crs": "EPSG:32616 (UTM zone 16N)",
+  "hdbscan": {
+    "min_cluster_size": 1000,
+    "min_samples": 50,
+    "cluster_selection_method": "eom",
+    "min_incidents_floor": 15,
+    "n_clusters_raw": 327,
+    "n_hotspots": 327,
+    "incidents_in_hotspots": 899306,
+    "coverage_pct": 63.17,
+    "noise_pct": 36.83,
+    "median_hotspot_incidents": 2054,
+    "largest_hotspot_incidents": 19904
+  },
+  "grid": {
+    "cell_size_m": 1000,
+    "non_empty_cells": 674,
+    "hotspot_percentile": 90,
+    "hotspot_min_incidents": 4921.6,
+    "n_hotspots": 68,
+    "incidents_in_hotspots": 470599,
+    "coverage_pct": 33.06,
+    "cells_with_hdbscan_points": 68,
+    "share_of_grid_hotspots_with_hdbscan_points_pct": 100.0
+  },
+  "parameters": {
+    "random_seed": 42
+  }
+}

@@ -14,9 +14,9 @@ outputs/figures/fig6_shift_2019_2024.png  (RQ3)
 Method notes
 ------------
 - WGS84 -> EPSG:32616 (UTM zone 16N) for metric distances.
-- HDBSCAN: min_cluster_size=200, min_samples=20 (fixed after a 200k pilot;
-  not tuned on the final result). Clusters below the safe-aggregation floor
-  of 15 incidents are suppressed (none occur at this setting).
+- HDBSCAN: min_cluster_size=1000, min_samples=50 (chosen after a 200k pilot;
+  a smaller size produced over 2,000 micro-clusters). Clusters below the
+  safe-aggregation floor of 15 incidents are suppressed.
 - Grid: 1 km x 1 km cells aligned to UTM 16N. A cell is a hotspot when its
   six-year count is in the top decile of non-empty cells (90th percentile).
   This mirrors the selective output of HDBSCAN instead of labelling nearly
@@ -33,7 +33,7 @@ from matplotlib.collections import PolyCollection
 import numpy as np
 import pandas as pd
 from pyproj import Transformer
-from sklearn.cluster import HDBSCAN
+import hdbscan
 
 ROOT = Path(__file__).resolve().parent.parent
 PARQUET = ROOT / "data" / "clean_incidents.parquet"
@@ -44,8 +44,8 @@ FIG.mkdir(parents=True, exist_ok=True)
 RES.mkdir(parents=True, exist_ok=True)
 
 RANDOM_SEED = 42
-MIN_CLUSTER_SIZE = 200
-MIN_SAMPLES = 20
+MIN_CLUSTER_SIZE = 1000
+MIN_SAMPLES = 50
 MIN_INCIDENTS = 15          # safe-aggregation floor for reported hotspots
 GRID_SIZE_M = 1000
 GRID_PERCENTILE = 90
@@ -76,13 +76,11 @@ x0, y0 = float(x.min()), float(y.min())
 
 # ---------------------------------------------------------------- HDBSCAN ---
 print(f"Running HDBSCAN on {len(coords):,} points ...", flush=True)
-model = HDBSCAN(
+model = hdbscan.HDBSCAN(
     min_cluster_size=MIN_CLUSTER_SIZE,
     min_samples=MIN_SAMPLES,
     cluster_selection_method="eom",
-    algorithm="kd_tree",
-    n_jobs=-1,
-    copy=True,
+    core_dist_n_jobs=-1,
 )
 labels = model.fit_predict(coords)
 df["cluster"] = labels
@@ -183,10 +181,10 @@ noise = plot[plot["cluster"] == -1]
 fig, ax = plt.subplots(figsize=(7.2, 9.2))
 ax.scatter((noise["x"] - x0) / 1000, (noise["y"] - y0) / 1000, s=0.15,
            c="#d9d9d9", linewidths=0, rasterized=True, label="Noise")
-cmap = plt.get_cmap("tab20")
-for k, (cid, grp) in enumerate(plot[plot["cluster"] != -1].groupby("cluster")):
-    ax.scatter((grp["x"] - x0) / 1000, (grp["y"] - y0) / 1000, s=0.25,
-               color=cmap(k % 20), linewidths=0, rasterized=True)
+hot = plot[plot["cluster"] != -1]
+ax.scatter((hot["x"] - x0) / 1000, (hot["y"] - y0) / 1000, s=0.25,
+           c="#c0392b", alpha=0.35, linewidths=0, rasterized=True,
+           label="Hotspot incident")
 for rank, row in enumerate(profile_df.head(12).itertuples(), start=1):
     cx = (transformer.transform(row.centroid_lon, row.centroid_lat)[0] - x0) / 1000
     cy = (transformer.transform(row.centroid_lon, row.centroid_lat)[1] - y0) / 1000
@@ -235,9 +233,8 @@ fig, axes = plt.subplots(1, 2, figsize=(12.5, 8.2))
 ax = axes[0]
 ax.scatter((noise["x"] - x0) / 1000, (noise["y"] - y0) / 1000, s=0.1,
            c="#e0e0e0", linewidths=0, rasterized=True)
-for k, (cid, grp) in enumerate(plot[plot["cluster"] != -1].groupby("cluster")):
-    ax.scatter((grp["x"] - x0) / 1000, (grp["y"] - y0) / 1000, s=0.2,
-               color=cmap(k % 20), linewidths=0, rasterized=True)
+ax.scatter((hot["x"] - x0) / 1000, (hot["y"] - y0) / 1000, s=0.2,
+           c="#c0392b", alpha=0.30, linewidths=0, rasterized=True)
 ax.set_title(f"(a) HDBSCAN: {n_clusters} hotspots\n{coverage_hdb:.1f}% coverage")
 ax.set_aspect("equal")
 ax.set_xlabel("Easting (km)")

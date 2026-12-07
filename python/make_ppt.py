@@ -208,7 +208,7 @@ textbox(s, 0.65, 1.55, 5.7, 0.4, "HDBSCAN (primary)", size=19, bold=True, color=
 bullets(s, 0.65, 2.0, 5.7, 2.2, [
     "Project WGS84 to UTM 16N (metres)",
     "Dense clusters of arbitrary shape; sparse points are noise",
-    "min_cluster_size = 200, min_samples = 20",
+    "min_cluster_size = 1000, min_samples = 50",
 ], size=15)
 textbox(s, 6.9, 1.55, 5.7, 0.4, "1 km grid (baseline)", size=19, bold=True, color=ACCENT)
 bullets(s, 6.9, 2.0, 5.7, 2.2, [

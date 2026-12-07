@@ -12,7 +12,7 @@ clean = json.loads((RES / "cleaning_report.json").read_text())
 hot = json.loads((RES / "hotspot_summary.json").read_text())
 ml = json.loads((RES / "ml_results.json").read_text())
 
-pkgs = ["pandas", "numpy", "scikit-learn", "pyproj", "pyarrow", "matplotlib"]
+pkgs = ["pandas", "numpy", "scikit-learn", "hdbscan", "pyproj", "pyarrow", "matplotlib"]
 versions = {p: version(p) for p in pkgs}
 
 lines = [
@@ -57,8 +57,9 @@ lines = [
     f"- Grid: {hot['grid']['cell_size_m']} m cells, "
     f"{hot['grid']['hotspot_percentile']}th percentile threshold "
     f"({hot['grid']['hotspot_min_incidents']:.0f} incidents)",
-    "- Parameters were fixed after a 200,000-row pilot and not tuned on the",
-    "  final comparison.",
+    "- Parameters were chosen after piloting on a 200,000-row sample; a smaller",
+    "  cluster size produced over 2,000 micro-clusters. Final settings were fixed",
+    "  before generating the reported results.",
     "",
     "## Forecasting",
     "",

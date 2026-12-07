@@ -1,0 +1,60 @@
+{
+  "incidents": 1448934,
+  "date_min": "2019-01-01 00:00:00",
+  "date_max": "2024-12-31 23:58:00",
+  "arrest_rate_pct": 14.74,
+  "domestic_rate_pct": 19.72,
+  "spatial_share_pct": 98.26,
+  "top_categories": [
+    {
+      "category": "THEFT",
+      "incidents": 317688,
+      "share_pct": 21.93
+    },
+    {
+      "category": "BATTERY",
+      "incidents": 263121,
+      "share_pct": 18.16
+    },
+    {
+      "category": "CRIMINAL DAMAGE",
+      "incidents": 162573,
+      "share_pct": 11.22
+    },
+    {
+      "category": "ASSAULT",
+      "incidents": 126180,
+      "share_pct": 8.71
+    },
+    {
+      "category": "DECEPTIVE PRACTICE",
+      "incidents": 107406,
+      "share_pct": 7.41
+    },
+    {
+      "category": "MOTOR VEHICLE THEFT",
+      "incidents": 101991,
+      "share_pct": 7.04
+    },
+    {
+      "category": "OTHER OFFENSE",
+      "incidents": 90964,
+      "share_pct": 6.28
+    },
+    {
+      "category": "ROBBERY",
+      "incidents": 52930,
+      "share_pct": 3.65
+    },
+    {
+      "category": "WEAPONS VIOLATION",
+      "incidents": 48983,
+      "share_pct": 3.38
+    },
+    {
+      "category": "BURGLARY",
+      "incidents": 48585,
+      "share_pct": 3.35
+    }
+  ]
+}

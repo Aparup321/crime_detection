@@ -1,0 +1,32 @@
+{
+  "input_rows": 1448934,
+  "invalid_date_rows": 0,
+  "duplicate_id_rows": 0,
+  "missing_coord_rows": 25249,
+  "out_of_bounds_rows": 4,
+  "clean_rows": 1448934,
+  "spatial_rows": 1423681,
+  "missing_community_area": 143,
+  "year_counts": {
+    "2024": 259612,
+    "2023": 263837,
+    "2022": 240488,
+    "2021": 209993,
+    "2020": 213068,
+    "2019": 261936
+  },
+  "raw_file_sha256": "073425a49ddc356b0083e1a3625b02730330e0e77a83bc7d11419995dfe4c3cf",
+  "raw_file_mtime": "2026-09-11",
+  "raw_file_size_bytes": 416850942,
+  "preprocessing_version": "v1.0-clean",
+  "bounds": {
+    "lat": [
+      41.6,
+      42.05
+    ],
+    "lon": [
+      -88.0,
+      -87.5
+    ]
+  }
+}
